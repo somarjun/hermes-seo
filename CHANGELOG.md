@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- `install.ps1`: three `Join-Path` calls passed three positional arguments (PowerShell
+  accepts only two), aborting the Windows installer at path setup; default target
+  corrected from `%USERPROFILE%\.hermes` to `%LOCALAPPDATA%\hermes`, matching where
+  Hermes Agent resolves skills on Windows (`HERMES_HOME` respected when set).
+- `uninstall.ps1`: same three-argument `Join-Path` failure, plus it scanned
+  `%USERPROFILE%\.claude\{skills,agents}` while its own header documents
+  `~/.hermes/skills/…`. It now resolves the same Hermes root as `install.ps1` and
+  cleans sub-agent files under `seo/references/delegates`.
+
 ## [2.0.0] - 2026-05-17
 
 v2 is backward-compatible by design — every v1.x command, script signature, and skill entry point still works. The release lands a hardened SSRF + DNS-rebinding safety layer, shared headless rendering across every fetcher, QRG-aligned content gates, four new Schema.org generators, five new MCP extensions, and multi-platform portability. Full narrative in [`docs/MIGRATION-v1-to-v2.md`](docs/MIGRATION-v1-to-v2.md).

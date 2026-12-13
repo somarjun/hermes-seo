@@ -19,8 +19,14 @@ function Write-Color($Color, $Text) {
 }
 
 function Main {
-    $SkillDir = Join-Path $env:USERPROFILE ".claude" "skills"
-    $AgentDir = Join-Path $env:USERPROFILE ".claude" "agents"
+    if ($env:HERMES_HOME) {
+        $HermesRoot = $env:HERMES_HOME
+    } else {
+        $HermesRoot = Join-Path $env:LOCALAPPDATA "hermes"
+    }
+
+    $SkillDir = Join-Path $HermesRoot "skills"
+    $AgentDir = Join-Path $SkillDir "seo\references\delegates"
 
     Write-Color Cyan "=== Uninstalling hermes-seo ==="
     Write-Host ""
