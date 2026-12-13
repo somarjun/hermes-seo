@@ -98,11 +98,18 @@ try {
     exit 1
 }
 
-# Set paths
-$HermesSkills = Join-Path $env:USERPROFILE ".hermes" "skills"
+# Detect Hermes home directory
+# Windows uses %LOCALAPPDATA%\hermes
+if ($env:HERMES_HOME) {
+    $HermesRoot = $env:HERMES_HOME
+} else {
+    $HermesRoot = Join-Path $env:LOCALAPPDATA "hermes"
+}
+
+$HermesSkills = Join-Path $HermesRoot "skills"
 $SkillDir = Join-Path $HermesSkills "seo"
-$BundlesDir = Join-Path $env:USERPROFILE ".hermes" "skill-bundles"
-$DelegatesDir = Join-Path $SkillDir "references" "delegates"
+$BundlesDir = Join-Path $HermesRoot "skill-bundles"
+$DelegatesDir = Join-Path $SkillDir "references\delegates"
 $RepoUrl = "https://github.com/somarjun/hermes-seo"
 $RepoTag = if ($env:HERMES_SEO_TAG) { $env:HERMES_SEO_TAG } else { 'main' }
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
